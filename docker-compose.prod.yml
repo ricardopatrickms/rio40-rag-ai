@@ -1,0 +1,61 @@
+# Produção (seção 13.1). Só o serviço escuta no host, e só em 127.0.0.1.
+# Postgres e Qdrant ficam na rede interna do compose, sem porta publicada.
+#   ./deploy.sh
+name: kontaty-ai
+
+services:
+  kontaty-ai:
+    build: .
+    image: kontaty-ai:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      ENVIRONMENT: production
+      QDRANT_URL: http://kontaty-qdrant:6333
+    ports:
+      - "127.0.0.1:8095:8095"
+    extra_hosts:
+      # Python -> Laravel pelo gateway da rede do Docker (LARAVEL_URL).
+      - "host.docker.internal:host-gateway"
+    mem_limit: 1g
+    depends_on:
+      kontaty-ai-postgres: { condition: service_healthy }
+      kontaty-qdrant: { condition: service_started }
+
+  retention:
+    image: kontaty-ai:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      ENVIRONMENT: production
+    command: ["python", "-m", "kontaty_ai.persistence.retention", "--loop"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    mem_limit: 256m
+    depends_on:
+      kontaty-ai-postgres: { condition: service_healthy }
+
+  kontaty-ai-postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    env_file: .env.postgres
+    volumes:
+      - ai_pg_data:/var/lib/postgresql/data
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
+      interval: 5s
+      retries: 20
+
+  kontaty-qdrant:
+    image: qdrant/qdrant:v1.20.3
+    restart: unless-stopped
+    environment:
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:?defina QDRANT_API_KEY no .env}
+    volumes:
+      - qdrant_data:/qdrant/storage
+    mem_limit: 1g
+
+volumes:
+  ai_pg_data:
+  qdrant_data:

@@ -1,0 +1,703 @@
+[
+    {
+        "feature": "transcription",
+        "case": "ogg_com_codec",
+        "input": {
+            "audio_base64": "T2dnUwACIMOhdWRpbyBzaW50w6l0aWNvIP/+",
+            "mime_type": "audio/ogg"
+        },
+        "payload": {
+            "systemInstruction": {
+                "parts": [
+                    {
+                        "text": "Você transcreve áudios de WhatsApp em português do Brasil. Devolva só o que foi falado, palavra por palavra, sem comentar nem resumir. Se não houver fala compreensível, devolva exatamente: [sem fala]"
+                    }
+                ]
+            },
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [
+                        {
+                            "inlineData": {
+                                "mimeType": "audio/ogg",
+                                "data": "T2dnUwACIMOhdWRpbyBzaW50w6l0aWNvIP/+"
+                            }
+                        },
+                        {
+                            "text": "Transcreva este áudio."
+                        }
+                    ]
+                }
+            ],
+            "generationConfig": {
+                "temperature": 0,
+                "maxOutputTokens": 2048,
+                "thinkingConfig": {
+                    "thinkingLevel": "minimal"
+                }
+            }
+        }
+    },
+    {
+        "feature": "file_description",
+        "case": "png",
+        "input": {
+            "file_base64": "iVBORw0KGgogaW1hZ2VtIHNpbnTDqXRpY2E=",
+            "mime_type": "image/png"
+        },
+        "payload": {
+            "systemInstruction": {
+                "parts": [
+                    {
+                        "text": "Você descreve arquivos que uma equipe de atendimento envia a clientes pelo WhatsApp, para que um atendente de IA saiba exatamente o que há neles. Em português do Brasil, descreva o conteúdo completo: transcreva TODO o texto que aparece (títulos, rótulos, nomes de níveis ou categorias, números, preços), explique a estrutura (tabela, etapas, colunas) e diga o que o arquivo ensina ou mostra. Se houver nomes próprios ou termos usados pela empresa (ex.: nomes de níveis, de planos), liste-os explicitamente com o que significam. Sem opinião, sem introdução: só o conteúdo. Até 2500 caracteres."
+                    }
+                ]
+            },
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [
+                        {
+                            "inlineData": {
+                                "mimeType": "image/png",
+                                "data": "iVBORw0KGgogaW1hZ2VtIHNpbnTDqXRpY2E="
+                            }
+                        },
+                        {
+                            "text": "Descreva este arquivo."
+                        }
+                    ]
+                }
+            ],
+            "generationConfig": {
+                "temperature": 0.1,
+                "maxOutputTokens": 2048,
+                "thinkingConfig": {
+                    "thinkingLevel": "minimal"
+                }
+            }
+        }
+    },
+    {
+        "feature": "company_summary",
+        "case": "own_com_nome",
+        "input": {
+            "kind": "own",
+            "name": "Padaria Exemplo",
+            "text": "  Somos a Padaria Exemplo, pães artesanais desde 1999.\nPão de fermentação natural: R$ 18.  \n"
+        },
+        "payload": {
+            "systemInstruction": {
+                "parts": [
+                    {
+                        "text": "Você organiza o conhecimento sobre UMA empresa (a empresa do usuário) para alimentar assistentes de IA que vão atender clientes dela pelo WhatsApp.\nA partir do texto colado (site, apresentação, catálogo, anotações), escreva um resumo factual em português, em tópicos curtos, com estas seções quando houver informação:\n- Empresa: nome, o que faz, onde atua, desde quando.\n- Produtos/serviços: cada um com preço, condições e prazos APENAS se estiverem no texto.\n- Para quem: público, segmentos, casos típicos.\n- Diferenciais e provas: números, clientes, garantias, certificações — só os que estão no texto.\n- Como funciona: processo de compra/atendimento, formas de pagamento, entrega, horários.\n- Tom de voz: como a empresa fala (formal/informal, emoji, vocabulário próprio) — inferido do texto.\n- Contatos e links: site, endereço, redes.\n- Perguntas frequentes e objeções respondidas no texto.\nMáximo 3000 caracteres. REGRA ABSOLUTA: só o que está no texto. Nunca invente, complete ou \"arredonde\" preços, prazos, números ou promessas. Se uma seção não tem informação, omita a seção. Sem introdução nem comentários fora do resumo."
+                    }
+                ]
+            },
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [
+                        {
+                            "text": "Nome do workspace: Padaria Exemplo\n\nTexto colado:\nSomos a Padaria Exemplo, pães artesanais desde 1999.\nPão de fermentação natural: R$ 18."
+                        }
+                    ]
+                }
+            ],
+            "generationConfig": {
+                "temperature": 0.2,
+                "maxOutputTokens": 2048,
+                "thinkingConfig": {
+                    "thinkingLevel": "minimal"
+                }
+            }
+        }
+    },
+    {
+        "feature": "company_summary",
+        "case": "own_sem_nome",
+        "input": {
+            "kind": "own",
+            "name": null,
+            "text": "  Somos a Padaria Exemplo, pães artesanais desde 1999.\nPão de fermentação natural: R$ 18.  \n"
+        },
+        "payload": {
+            "systemInstruction": {
+                "parts": [
+                    {
+                        "text": "Você organiza o conhecimento sobre UMA empresa (a empresa do usuário) para alimentar assistentes de IA que vão atender clientes dela pelo WhatsApp.\nA partir do texto colado (site, apresentação, catálogo, anotações), escreva um resumo factual em português, em tópicos curtos, com estas seções quando houver informação:\n- Empresa: nome, o que faz, onde atua, desde quando.\n- Produtos/serviços: cada um com preço, condições e prazos APENAS se estiverem no texto.\n- Para quem: público, segmentos, casos típicos.\n- Diferenciais e provas: números, clientes, garantias, certificações — só os que estão no texto.\n- Como funciona: processo de compra/atendimento, formas de pagamento, entrega, horários.\n- Tom de voz: como a empresa fala (formal/informal, emoji, vocabulário próprio) — inferido do texto.\n- Contatos e links: site, endereço, redes.\n- Perguntas frequentes e objeções respondidas no texto.\nMáximo 3000 caracteres. REGRA ABSOLUTA: só o que está no texto. Nunca invente, complete ou \"arredonde\" preços, prazos, números ou promessas. Se uma seção não tem informação, omita a seção. Sem introdução nem comentários fora do resumo."
+                    }
+                ]
+            },
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [
+                        {
+                            "text": "Texto colado:\nSomos a Padaria Exemplo, pães artesanais desde 1999.\nPão de fermentação natural: R$ 18."
+                        }
+                    ]
+                }
+            ],
+            "generationConfig": {
+                "temperature": 0.2,
+                "maxOutputTokens": 2048,
+                "thinkingConfig": {
+                    "thinkingLevel": "minimal"
+                }
+            }
+        }
+    },
+    {
+        "feature": "company_summary",
+        "case": "lead_com_nome",
+        "input": {
+            "kind": "lead",
+            "name": "Cliente Exemplo Ltda",
+            "text": "  Somos a Padaria Exemplo, pães artesanais desde 1999.\nPão de fermentação natural: R$ 18.  \n"
+        },
+        "payload": {
+            "systemInstruction": {
+                "parts": [
+                    {
+                        "text": "Você organiza o conhecimento sobre a empresa de um CLIENTE/LEAD (não a nossa) para ajudar um vendedor a conversar com ele de forma relevante pelo WhatsApp.\nA partir do texto colado (site, redes, anotações), escreva um resumo factual em português, em tópicos curtos, com estas seções quando houver informação:\n- Empresa: nome, o que faz, produtos/serviços, segmento, porte, cidade/região, desde quando.\n- Clientes e mercado: para quem vende, posicionamento.\n- Sinais úteis para a abordagem: dores prováveis ligadas ao que aparece no texto, iniciativas recentes, lançamentos, vagas, expansão, tecnologias/ferramentas citadas.\n- Pessoas citadas: nomes e cargos que aparecem no texto.\n- Contatos e links.\nMáximo 2000 caracteres. REGRA ABSOLUTA: só o que está no texto — nada de suposições apresentadas como fato; se for uma inferência, marque como \"provável\". Se uma seção não tem informação, omita. Sem introdução nem comentários fora do resumo."
+                    }
+                ]
+            },
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [
+                        {
+                            "text": "Nome da empresa: Cliente Exemplo Ltda\n\nTexto colado:\nSomos a Padaria Exemplo, pães artesanais desde 1999.\nPão de fermentação natural: R$ 18."
+                        }
+                    ]
+                }
+            ],
+            "generationConfig": {
+                "temperature": 0.2,
+                "maxOutputTokens": 2048,
+                "thinkingConfig": {
+                    "thinkingLevel": "minimal"
+                }
+            }
+        }
+    },
+    {
+        "feature": "company_summary",
+        "case": "lead_nome_vazio",
+        "input": {
+            "kind": "lead",
+            "name": "",
+            "text": "  Somos a Padaria Exemplo, pães artesanais desde 1999.\nPão de fermentação natural: R$ 18.  \n"
+        },
+        "payload": {
+            "systemInstruction": {
+                "parts": [
+                    {
+                        "text": "Você organiza o conhecimento sobre a empresa de um CLIENTE/LEAD (não a nossa) para ajudar um vendedor a conversar com ele de forma relevante pelo WhatsApp.\nA partir do texto colado (site, redes, anotações), escreva um resumo factual em português, em tópicos curtos, com estas seções quando houver informação:\n- Empresa: nome, o que faz, produtos/serviços, segmento, porte, cidade/região, desde quando.\n- Clientes e mercado: para quem vende, posicionamento.\n- Sinais úteis para a abordagem: dores prováveis ligadas ao que aparece no texto, iniciativas recentes, lançamentos, vagas, expansão, tecnologias/ferramentas citadas.\n- Pessoas citadas: nomes e cargos que aparecem no texto.\n- Contatos e links.\nMáximo 2000 caracteres. REGRA ABSOLUTA: só o que está no texto — nada de suposições apresentadas como fato; se for uma inferência, marque como \"provável\". Se uma seção não tem informação, omita. Sem introdução nem comentários fora do resumo."
+                    }
+                ]
+            },
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [
+                        {
+                            "text": "Texto colado:\nSomos a Padaria Exemplo, pães artesanais desde 1999.\nPão de fermentação natural: R$ 18."
+                        }
+                    ]
+                }
+            ],
+            "generationConfig": {
+                "temperature": 0.2,
+                "maxOutputTokens": 2048,
+                "thinkingConfig": {
+                    "thinkingLevel": "minimal"
+                }
+            }
+        }
+    },
+    {
+        "feature": "flow_branch",
+        "case": "pergunta_longa_e_opcoes_variadas",
+        "input": {
+            "question": "  Oi! Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje.   ",
+            "reply": "  quero sim, \"manda\" o link  ",
+            "options": [
+                {
+                    "label": "Sim",
+                    "description": ""
+                },
+                {
+                    "label": " Não ",
+                    "description": "Não"
+                },
+                {
+                    "label": "",
+                    "description": " quer saber o preço "
+                },
+                {
+                    "label": "Talvez",
+                    "description": "pede pra pensar"
+                },
+                {
+                    "label": "",
+                    "description": ""
+                }
+            ]
+        },
+        "payload": {
+            "systemInstruction": {
+                "parts": [
+                    {
+                        "text": "Você analisa a resposta de um lead a uma mensagem enviada por um fluxo automático de WhatsApp.\n\nEtapa 1 — a resposta é sobre o que perguntamos?\nConsidere que RESPONDE quando o lead reage ao que enviamos: aceita, recusa, escolhe uma opção (mesmo com outras palavras), pede pra pensar, diz \"depois\", agradece, ou dá uma resposta curta e ambígua que ainda faz sentido como reação à pergunta.\nUm cumprimento ou cortesia sozinho (\"bom dia\", \"oi, tudo bem?\", \"olá\") NÃO é outro assunto: é o começo de uma resposta que ainda vem. Trate como RESPONDE com opção 0.\nConsidere que NÃO RESPONDE quando o lead muda de assunto: faz outra pergunta, conta uma situação própria, pede um produto/serviço/informação que não foi o que oferecemos, reclama, pede pra falar com uma pessoa, ou manda um conjunto de mensagens que ignora a pergunta. Na dúvida entre ambíguo e outro assunto, considere que RESPONDE.\n\nEtapa 2 — só se responde: escolha a opção cuja descrição melhor corresponde à intenção do lead. Use 0 se nenhuma corresponder.\n\nOpções:\n1. [Sim] o lead escolheu/quis dizer \"Sim\"\n2. [Não] o lead escolheu/quis dizer \"Não\"\n3. quer saber o preço\n4. [Talvez] pede pra pensar\n5. "
+                    }
+                ]
+            },
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [
+                        {
+                            "text": "Mensagem que enviamos: \"Oi! Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta especial pra você hoje. Temos uma oferta esp\"\n\nResposta do lead: \"  quero sim, \"manda\" o link  \""
+                        }
+                    ]
+                }
+            ],
+            "generationConfig": {
+                "temperature": 0.4,
+                "maxOutputTokens": 2048,
+                "responseMimeType": "application/json",
+                "responseSchema": {
+                    "type": "object",
+                    "properties": {
+                        "responde_a_pergunta": {
+                            "type": "boolean"
+                        },
+                        "opcao": {
+                            "type": "integer"
+                        }
+                    },
+                    "required": [
+                        "responde_a_pergunta",
+                        "opcao"
+                    ]
+                },
+                "thinkingConfig": {
+                    "thinkingLevel": "minimal"
+                }
+            }
+        }
+    },
+    {
+        "feature": "flow_branch",
+        "case": "sem_pergunta",
+        "input": {
+            "question": null,
+            "reply": "qual o horário?",
+            "options": [
+                {
+                    "label": "Sim",
+                    "description": ""
+                },
+                {
+                    "label": "Talvez",
+                    "description": "pede pra pensar"
+                }
+            ]
+        },
+        "payload": {
+            "systemInstruction": {
+                "parts": [
+                    {
+                        "text": "Você analisa a resposta de um lead a uma mensagem enviada por um fluxo automático de WhatsApp.\n\nEtapa 1 — a resposta é sobre o que perguntamos?\nConsidere que RESPONDE quando o lead reage ao que enviamos: aceita, recusa, escolhe uma opção (mesmo com outras palavras), pede pra pensar, diz \"depois\", agradece, ou dá uma resposta curta e ambígua que ainda faz sentido como reação à pergunta.\nUm cumprimento ou cortesia sozinho (\"bom dia\", \"oi, tudo bem?\", \"olá\") NÃO é outro assunto: é o começo de uma resposta que ainda vem. Trate como RESPONDE com opção 0.\nConsidere que NÃO RESPONDE quando o lead muda de assunto: faz outra pergunta, conta uma situação própria, pede um produto/serviço/informação que não foi o que oferecemos, reclama, pede pra falar com uma pessoa, ou manda um conjunto de mensagens que ignora a pergunta. Na dúvida entre ambíguo e outro assunto, considere que RESPONDE.\n\nEtapa 2 — só se responde: escolha a opção cuja descrição melhor corresponde à intenção do lead. Use 0 se nenhuma corresponder.\n\nOpções:\n1. [Sim] o lead escolheu/quis dizer \"Sim\"\n2. [Talvez] pede pra pensar"
+                    }
+                ]
+            },
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [
+                        {
+                            "text": "Resposta do lead: \"qual o horário?\""
+                        }
+                    ]
+                }
+            ],
+            "generationConfig": {
+                "temperature": 0.4,
+                "maxOutputTokens": 2048,
+                "responseMimeType": "application/json",
+                "responseSchema": {
+                    "type": "object",
+                    "properties": {
+                        "responde_a_pergunta": {
+                            "type": "boolean"
+                        },
+                        "opcao": {
+                            "type": "integer"
+                        }
+                    },
+                    "required": [
+                        "responde_a_pergunta",
+                        "opcao"
+                    ]
+                },
+                "thinkingConfig": {
+                    "thinkingLevel": "minimal"
+                }
+            }
+        }
+    },
+    {
+        "feature": "flow_branch",
+        "case": "pergunta_so_espacos",
+        "input": {
+            "question": "   ",
+            "reply": "ok",
+            "options": [
+                {
+                    "label": "Sim",
+                    "description": ""
+                }
+            ]
+        },
+        "payload": {
+            "systemInstruction": {
+                "parts": [
+                    {
+                        "text": "Você analisa a resposta de um lead a uma mensagem enviada por um fluxo automático de WhatsApp.\n\nEtapa 1 — a resposta é sobre o que perguntamos?\nConsidere que RESPONDE quando o lead reage ao que enviamos: aceita, recusa, escolhe uma opção (mesmo com outras palavras), pede pra pensar, diz \"depois\", agradece, ou dá uma resposta curta e ambígua que ainda faz sentido como reação à pergunta.\nUm cumprimento ou cortesia sozinho (\"bom dia\", \"oi, tudo bem?\", \"olá\") NÃO é outro assunto: é o começo de uma resposta que ainda vem. Trate como RESPONDE com opção 0.\nConsidere que NÃO RESPONDE quando o lead muda de assunto: faz outra pergunta, conta uma situação própria, pede um produto/serviço/informação que não foi o que oferecemos, reclama, pede pra falar com uma pessoa, ou manda um conjunto de mensagens que ignora a pergunta. Na dúvida entre ambíguo e outro assunto, considere que RESPONDE.\n\nEtapa 2 — só se responde: escolha a opção cuja descrição melhor corresponde à intenção do lead. Use 0 se nenhuma corresponder.\n\nOpções:\n1. [Sim] o lead escolheu/quis dizer \"Sim\""
+                    }
+                ]
+            },
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [
+                        {
+                            "text": "Resposta do lead: \"ok\""
+                        }
+                    ]
+                }
+            ],
+            "generationConfig": {
+                "temperature": 0.4,
+                "maxOutputTokens": 2048,
+                "responseMimeType": "application/json",
+                "responseSchema": {
+                    "type": "object",
+                    "properties": {
+                        "responde_a_pergunta": {
+                            "type": "boolean"
+                        },
+                        "opcao": {
+                            "type": "integer"
+                        }
+                    },
+                    "required": [
+                        "responde_a_pergunta",
+                        "opcao"
+                    ]
+                },
+                "thinkingConfig": {
+                    "thinkingLevel": "minimal"
+                }
+            }
+        }
+    },
+    {
+        "feature": "flow_compose",
+        "case": "com_campos_e_contexto",
+        "input": {
+            "lead_first_name": "Joana",
+            "lead_fields": [
+                {
+                    "label": "Cidade",
+                    "value": "Recife"
+                },
+                {
+                    "label": "Interesse",
+                    "value": " pão integral "
+                }
+            ],
+            "company_sections": [
+                "SOBRE A NOSSA EMPRESA:\nPadaria Exemplo, pães artesanais.",
+                "SOBRE A EMPRESA DO LEAD:\nCafé Fictício."
+            ],
+            "campaign_context": "Pão de fermentação natural\ncom 10% de desconto.",
+            "step_instruction": "Pergunte se a pessoa quer conhecer a oferta.",
+            "history": []
+        },
+        "payload": {
+            "systemInstruction": {
+                "parts": [
+                    {
+                        "text": "Você é um agente de vendas escrevendo UMA mensagem de WhatsApp para um lead. A mensagem vai direto pro lead, em português do Brasil, curta (2-4 frases), tom humano e natural, sem parecer robô e sem se identificar como IA.\n\nO lead se chama: Joana.\n\nDADOS DO LEAD:\n- Cidade: Recife\n- Interesse:  pão integral \n\nSOBRE A NOSSA EMPRESA:\nPadaria Exemplo, pães artesanais.\n\nSOBRE A EMPRESA DO LEAD:\nCafé Fictício.\n\nCONTEXTO DA CAMPANHA (produto/oferta):\nPão de fermentação natural\ncom 10% de desconto.\n\nINSTRUÇÃO DESTE PASSO DO FLUXO:\nPergunte se a pessoa quer conhecer a oferta.\n\nNão invente preços, prazos ou condições que não estejam no contexto. Responda apenas com o texto da mensagem, sem prefixos nem aspas."
+                    }
+                ]
+            },
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [
+                        {
+                            "text": "(início da conversa — escreva a mensagem de abertura)"
+                        }
+                    ]
+                }
+            ],
+            "generationConfig": {
+                "temperature": 0.6,
+                "maxOutputTokens": 2048,
+                "thinkingConfig": {
+                    "thinkingLevel": "minimal"
+                }
+            }
+        }
+    },
+    {
+        "feature": "flow_compose",
+        "case": "minimo",
+        "input": {
+            "lead_first_name": "cliente",
+            "lead_fields": [],
+            "company_sections": [],
+            "campaign_context": "   ",
+            "step_instruction": "Agradeça.",
+            "history": []
+        },
+        "payload": {
+            "systemInstruction": {
+                "parts": [
+                    {
+                        "text": "Você é um agente de vendas escrevendo UMA mensagem de WhatsApp para um lead. A mensagem vai direto pro lead, em português do Brasil, curta (2-4 frases), tom humano e natural, sem parecer robô e sem se identificar como IA.\n\nO lead se chama: cliente.\n\nINSTRUÇÃO DESTE PASSO DO FLUXO:\nAgradeça.\n\nNão invente preços, prazos ou condições que não estejam no contexto. Responda apenas com o texto da mensagem, sem prefixos nem aspas."
+                    }
+                ]
+            },
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [
+                        {
+                            "text": "(início da conversa — escreva a mensagem de abertura)"
+                        }
+                    ]
+                }
+            ],
+            "generationConfig": {
+                "temperature": 0.6,
+                "maxOutputTokens": 2048,
+                "thinkingConfig": {
+                    "thinkingLevel": "minimal"
+                }
+            }
+        }
+    },
+    {
+        "feature": "contact_memory",
+        "case": "com_resumo",
+        "input": {
+            "previous_summary": "Cliente quer pão integral.",
+            "messages": [
+                {
+                    "at": "03/11 09:01",
+                    "from": "contact",
+                    "text": "mensagem 1 sobre o pedido"
+                },
+                {
+                    "at": "03/11 09:02",
+                    "from": "us",
+                    "text": "mensagem 2 sobre o pedido"
+                },
+                {
+                    "at": "03/11 09:03",
+                    "from": "contact",
+                    "text": "[mídia]"
+                },
+                {
+                    "at": "03/11 09:04",
+                    "from": "us",
+                    "text": "mensagem 4 sobre o pedido"
+                },
+                {
+                    "at": "03/11 09:05",
+                    "from": "contact",
+                    "text": "mensagem 5 sobre o pedido"
+                },
+                {
+                    "at": "03/11 09:06",
+                    "from": "us",
+                    "text": "mensagem 6 sobre o pedido"
+                },
+                {
+                    "at": "03/11 09:07",
+                    "from": "contact",
+                    "text": "mensagem 7 sobre o pedido"
+                },
+                {
+                    "at": "03/11 09:08",
+                    "from": "us",
+                    "text": "mensagem 8 sobre o pedido"
+                },
+                {
+                    "at": "03/11 09:09",
+                    "from": "contact",
+                    "text": "mensagem 9 sobre o pedido"
+                },
+                {
+                    "at": "03/11 09:10",
+                    "from": "us",
+                    "text": "mensagem 10 sobre o pedido"
+                },
+                {
+                    "at": "03/11 09:11",
+                    "from": "contact",
+                    "text": "mensagem 11 sobre o pedido"
+                }
+            ]
+        },
+        "payload": {
+            "systemInstruction": {
+                "parts": [
+                    {
+                        "text": "Você mantém a memória de um atendimento de WhatsApp de UM cliente específico.\nAtualize o resumo com as mensagens novas. Mantenha só o que importa pra continuar a conversa:\nquem é a pessoa (nome, contexto), o que ela quer ou perguntou, objeções e dúvidas, o que já foi oferecido/combinado por nós (preços, horários, promessas), compras e status, tom da pessoa, e o próximo passo pendente.\nEscreva em português, em tópicos curtos, no máximo 1200 caracteres. Não inclua saudações nem texto fora do resumo.\nREGRA ABSOLUTA: registre SOMENTE o que está literalmente nas mensagens. Nunca preencha lacunas, nunca deduza preços, prazos, formatos, condições ou combinados que não tenham sido escritos. Se as mensagens só indicam o assunto, o resumo diz só o assunto. Na dúvida, deixe de fora."
+                    }
+                ]
+            },
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [
+                        {
+                            "text": "Resumo até agora:\nCliente quer pão integral.\n\nMensagens novas (mais antiga primeiro):\n[03/11 09:01] Cliente: mensagem 1 sobre o pedido\n[03/11 09:02] Nós: mensagem 2 sobre o pedido\n[03/11 09:03] Cliente: [mídia]\n[03/11 09:04] Nós: mensagem 4 sobre o pedido\n[03/11 09:05] Cliente: mensagem 5 sobre o pedido\n[03/11 09:06] Nós: mensagem 6 sobre o pedido\n[03/11 09:07] Cliente: mensagem 7 sobre o pedido\n[03/11 09:08] Nós: mensagem 8 sobre o pedido\n[03/11 09:09] Cliente: mensagem 9 sobre o pedido\n[03/11 09:10] Nós: mensagem 10 sobre o pedido\n[03/11 09:11] Cliente: mensagem 11 sobre o pedido"
+                        }
+                    ]
+                }
+            ],
+            "generationConfig": {
+                "temperature": 0.2,
+                "maxOutputTokens": 2048,
+                "thinkingConfig": {
+                    "thinkingLevel": "minimal"
+                }
+            }
+        }
+    },
+    {
+        "feature": "contact_memory",
+        "case": "sem_resumo",
+        "input": {
+            "previous_summary": null,
+            "messages": [
+                {
+                    "at": "03/11 09:01",
+                    "from": "contact",
+                    "text": "mensagem 1 sobre o pedido"
+                },
+                {
+                    "at": "03/11 09:02",
+                    "from": "us",
+                    "text": "mensagem 2 sobre o pedido"
+                },
+                {
+                    "at": "03/11 09:03",
+                    "from": "contact",
+                    "text": "[mídia]"
+                },
+                {
+                    "at": "03/11 09:04",
+                    "from": "us",
+                    "text": "mensagem 4 sobre o pedido"
+                },
+                {
+                    "at": "03/11 09:05",
+                    "from": "contact",
+                    "text": "mensagem 5 sobre o pedido"
+                },
+                {
+                    "at": "03/11 09:06",
+                    "from": "us",
+                    "text": "mensagem 6 sobre o pedido"
+                },
+                {
+                    "at": "03/11 09:07",
+                    "from": "contact",
+                    "text": "mensagem 7 sobre o pedido"
+                },
+                {
+                    "at": "03/11 09:08",
+                    "from": "us",
+                    "text": "mensagem 8 sobre o pedido"
+                },
+                {
+                    "at": "03/11 09:09",
+                    "from": "contact",
+                    "text": "mensagem 9 sobre o pedido"
+                },
+                {
+                    "at": "03/11 09:10",
+                    "from": "us",
+                    "text": "mensagem 10 sobre o pedido"
+                },
+                {
+                    "at": "03/11 09:11",
+                    "from": "contact",
+                    "text": "mensagem 11 sobre o pedido"
+                },
+                {
+                    "at": "03/11 09:12",
+                    "from": "us",
+                    "text": "mensagem 12 sobre o pedido"
+                },
+                {
+                    "at": "03/11 09:13",
+                    "from": "contact",
+                    "text": "mensagem 13 sobre o pedido"
+                },
+                {
+                    "at": "03/11 09:14",
+                    "from": "us",
+                    "text": "mensagem 14 sobre o pedido"
+                },
+                {
+                    "at": "03/11 09:15",
+                    "from": "contact",
+                    "text": "mensagem 15 sobre o pedido"
+                },
+                {
+                    "at": "03/11 09:16",
+                    "from": "us",
+                    "text": "mensagem 16 sobre o pedido"
+                }
+            ]
+        },
+        "payload": {
+            "systemInstruction": {
+                "parts": [
+                    {
+                        "text": "Você mantém a memória de um atendimento de WhatsApp de UM cliente específico.\nAtualize o resumo com as mensagens novas. Mantenha só o que importa pra continuar a conversa:\nquem é a pessoa (nome, contexto), o que ela quer ou perguntou, objeções e dúvidas, o que já foi oferecido/combinado por nós (preços, horários, promessas), compras e status, tom da pessoa, e o próximo passo pendente.\nEscreva em português, em tópicos curtos, no máximo 1200 caracteres. Não inclua saudações nem texto fora do resumo.\nREGRA ABSOLUTA: registre SOMENTE o que está literalmente nas mensagens. Nunca preencha lacunas, nunca deduza preços, prazos, formatos, condições ou combinados que não tenham sido escritos. Se as mensagens só indicam o assunto, o resumo diz só o assunto. Na dúvida, deixe de fora."
+                    }
+                ]
+            },
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [
+                        {
+                            "text": "Mensagens novas (mais antiga primeiro):\n[03/11 09:01] Cliente: mensagem 1 sobre o pedido\n[03/11 09:02] Nós: mensagem 2 sobre o pedido\n[03/11 09:03] Cliente: [mídia]\n[03/11 09:04] Nós: mensagem 4 sobre o pedido\n[03/11 09:05] Cliente: mensagem 5 sobre o pedido\n[03/11 09:06] Nós: mensagem 6 sobre o pedido\n[03/11 09:07] Cliente: mensagem 7 sobre o pedido\n[03/11 09:08] Nós: mensagem 8 sobre o pedido\n[03/11 09:09] Cliente: mensagem 9 sobre o pedido\n[03/11 09:10] Nós: mensagem 10 sobre o pedido\n[03/11 09:11] Cliente: mensagem 11 sobre o pedido\n[03/11 09:12] Nós: mensagem 12 sobre o pedido\n[03/11 09:13] Cliente: mensagem 13 sobre o pedido\n[03/11 09:14] Nós: mensagem 14 sobre o pedido\n[03/11 09:15] Cliente: mensagem 15 sobre o pedido\n[03/11 09:16] Nós: mensagem 16 sobre o pedido"
+                        }
+                    ]
+                }
+            ],
+            "generationConfig": {
+                "temperature": 0.2,
+                "maxOutputTokens": 2048,
+                "thinkingConfig": {
+                    "thinkingLevel": "minimal"
+                }
+            }
+        }
+    }
+]

@@ -1,0 +1,82 @@
+# Ambiente local: serviço com recarga, Postgres e Qdrant.
+#   docker compose up -d
+#   docker compose run --rm test        # testes (unitários + integração)
+services:
+  ai-api:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://kontaty_ai:kontaty_ai@postgres:5432/kontaty_ai
+      QDRANT_URL: http://qdrant:6333
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn kontaty_ai.main:app --host 0.0.0.0 --port 8095 --reload --app-dir src"
+    volumes:
+      - ./src:/app/src
+    ports:
+      - "127.0.0.1:8095:8095"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres: { condition: service_healthy }
+      qdrant: { condition: service_started }
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: kontaty_ai
+      POSTGRES_PASSWORD: kontaty_ai
+      POSTGRES_DB: kontaty_ai
+    volumes:
+      - ai_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kontaty_ai"]
+      interval: 2s
+      retries: 30
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  # Testes contra Postgres e Qdrant de verdade. Banco próprio, apagado a cada
+  # execução (tmpfs), para nunca tocar no do desenvolvimento.
+  test:
+    image: ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+    profiles: ["test"]
+    working_dir: /app
+    environment:
+      UV_CACHE_DIR: /uvcache
+      UV_PROJECT_ENVIRONMENT: /venv
+      DATABASE_URL: postgresql://kontaty_ai:kontaty_ai@postgres-test:5432/kontaty_ai
+      QDRANT_URL: http://qdrant:6333
+    command: sh -c "uv sync --frozen && uv run ruff check . && uv run ruff format --check . && uv run pytest -q"
+    volumes:
+      - .:/app
+      - uvcache:/uvcache
+      - venv:/venv
+    depends_on:
+      postgres-test: { condition: service_healthy }
+      qdrant: { condition: service_started }
+
+  postgres-test:
+    image: postgres:16-alpine
+    profiles: ["test"]
+    environment:
+      POSTGRES_USER: kontaty_ai
+      POSTGRES_PASSWORD: kontaty_ai
+      POSTGRES_DB: kontaty_ai
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kontaty_ai"]
+      interval: 1s
+      retries: 30
+
+volumes:
+  ai_pg_data:
+  qdrant_data:
+  uvcache:
+  venv:

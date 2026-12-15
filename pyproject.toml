@@ -1,0 +1,81 @@
+[project]
+name = "kontaty-ai"
+version = "0.1.0"
+description = "Serviço de IA do Kontaty: agentes, RAG e funcionalidades de IA chamados pelo wink-crm-api"
+requires-python = ">=3.12,<3.13"
+readme = "README.md"
+# Versões exatas ficam no uv.lock. Os mínimos abaixo vêm das validações
+# (docs/ia/microsservico/validacoes-externas.md no wink-crm-api):
+# - langgraph / checkpoint / checkpoint-postgres: acima das versões com
+#   correção de desserialização insegura (V14).
+# - langfuse 5: máscara no exportador e exportador em memória para o teste
+#   de privacidade (V11, V13).
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "httpx>=0.28",
+    "langchain-core>=1.0",
+    "langchain-text-splitters>=1.0",
+    "langchain-google-genai>=3.0",
+    "google-genai>=1.50",
+    "qdrant-client>=1.20,<1.21",
+    "langgraph>=1.2.14",
+    "langgraph-checkpoint>=4.1.1",
+    "langgraph-checkpoint-postgres>=3.1.3",
+    "pycryptodome>=3.21",
+    "psycopg[binary,pool]>=3.2",
+    "sqlalchemy>=2.0",
+    "alembic>=1.14",
+    "langfuse>=5.3,<6",
+    "tenacity>=9.0",
+    "pypdf>=5.0",
+    "python-docx>=1.1",
+    "beautifulsoup4>=4.12",
+    "dateparser>=1.2",
+    "phonenumbers>=8.13",
+    "email-validator>=2.2",
+    "pyjwt>=2.10",
+    "structlog>=24.4",
+    "orjson>=3.10",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "respx>=0.21",
+    "ruff>=0.8",
+    "deepeval>=3.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kontaty_ai"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+markers = ["integration: precisa de Postgres e Qdrant (docker compose)"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "ASYNC", "S"]
+# S101: assert é o jeito do pytest. E501: o formatador cuida das linhas de
+# código; o que passa do limite são textos de SQL, que ficam inteiros.
+ignore = ["S101", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S107", "S311", "S608"]
+# Nomes de tabela são constantes do módulo; todo valor vai como parâmetro.
+"src/kontaty_ai/persistence/retention.py" = ["S608"]
