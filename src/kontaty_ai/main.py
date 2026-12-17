@@ -24,6 +24,7 @@ from kontaty_ai.api.v1 import (
     knowledge,
     media,
     ping,
+    registrations,
     reservations,
     reviews,
     summaries,
@@ -105,6 +106,7 @@ def create_app() -> FastAPI:
         assistant.router,
         context_blocks.router,
         reservations.router,
+        registrations.router,
     ):
         app.include_router(router, prefix="/v1", dependencies=signed)
     return app
